@@ -32,7 +32,7 @@ Reinicia los clientes para que vean el PATH actualizado. Si el cliente corre con
 
 ## Node-RED
 
-1. Para instalar el nodo 0.1.0 descarga el [tarball](https://github.com/GabrielaCohailaAlvaradoE/schemasafe-integrations/releases/download/v0.1.0/node-red-contrib-schemasafe-nosql-0.1.0.tgz), instala desde el directorio de usuario con `npm install <ruta-al-tgz>` y reinicia Node-RED 4. La búsqueda en **Manage Palette → Install** requiere el alta en npm y en Flow Library.
+1. Busca `node-red-contrib-schemasafe-nosql` en **Manage Palette → Install**. La ficha 0.1.0 está en [Flow Library](https://flows.nodered.org/node/node-red-contrib-schemasafe-nosql). También puedes ejecutar `npm install node-red-contrib-schemasafe-nosql@0.1.0` en el directorio de usuario o instalar el [tarball](https://github.com/GabrielaCohailaAlvaradoE/schemasafe-integrations/releases/download/v0.1.0/node-red-contrib-schemasafe-nosql-0.1.0.tgz) y reiniciar Node-RED 4.
 2. Añade **SchemaSafe NoSQL** o importa el ejemplo **CouchDB** de la biblioteca del editor. Si el editor se usa remotamente, configúralo con HTTPS y `adminAuth` antes de enviar credenciales.
 3. Introduce la cuenta de SchemaSafe y la credencial lectora. Pulsa **Probar conexión y descubrir**, selecciona el recurso y escribe la propuesta. Para CouchDB puedes usar `{"operation":"remove_field","field":"estado"}`.
 4. Conecta un **Inject** manual o programado y despliega. La salida es un informe en `msg.payload`; conecta un nodo **Catch** para tratar fallos. La programación requiere que la instancia esté encendida y pueda alcanzar la base.
@@ -43,4 +43,4 @@ Reinicia los clientes para que vean el PATH actualizado. Si el cliente corre con
 Los informes LIVE proceden de una lectura TLS realizada por el cliente. Los informes de estas dos integraciones quedan en el entorno local. A Azure llegan las solicitudes de inicio de sesión y validación de sesión. Los errores de red, TLS, autenticación y lectura detienen el análisis. La propuesta nunca se ejecuta.
 
 Los análisis documentales tienen un límite de 500 documentos. Si se obtiene una muestra, las métricas exactas quedan como no disponibles. Cassandra utiliza hasta 200 columnas de metadatos CQL. No hay fallback a ejemplos.
-
+[Pruebas de la instalación desde npm](REGISTRY-ACCEPTANCE.md)
